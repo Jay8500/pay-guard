@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CodeBlock } from '../shared/code-block';
 import { Feedback } from '../shared/feedback';
+import { MoreFromApps } from '../shared/more-from-apps';
 import { GithubIcon, Icon } from '../shared/icon';
 import { PayLogo, PayMark } from '../shared/logo';
 import { SITE } from '../shared/site';
@@ -11,7 +12,7 @@ import { CODE, FAQ, FIELDS, FREE, HOW, OUTCOMES, PRO, WHERE } from './docs-conte
 /** pay.spreadapps.in — landing + developer docs. */
 @Component({
   selector: 'pg-docs',
-  imports: [RouterLink, Icon, GithubIcon, PayLogo, PayMark, CodeBlock, Feedback],
+  imports: [RouterLink, Icon, GithubIcon, PayLogo, PayMark, CodeBlock, Feedback, MoreFromApps],
   template: `
     <header class="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
       <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
@@ -221,7 +222,7 @@ import { CODE, FAQ, FIELDS, FREE, HOW, OUTCOMES, PRO, WHERE } from './docs-conte
 
       <pg-feedback product="Pay Guard" page="docs" />
 
-      <section class="mx-auto max-w-6xl px-4 py-16">
+      <section class="mx-auto max-w-6xl px-4 pt-16">
         <div class="rounded-[2rem] bg-ink p-8 text-center text-white sm:p-12">
           <pg-mark class="mx-auto" [size]="56" />
           <h2 class="mt-4 text-3xl font-extrabold">Stop losing payments to silent webhook failures.</h2>
@@ -231,6 +232,7 @@ import { CODE, FAQ, FIELDS, FREE, HOW, OUTCOMES, PRO, WHERE } from './docs-conte
           </div>
         </div>
       </section>
+      <pg-more-apps current="pay" />
     </main>
 
     <footer class="border-t border-line">
