@@ -66,6 +66,17 @@ import { CODE, FAQ, FIELDS, FREE, HOW, OUTCOMES, PRO, WHERE } from './docs-conte
         </div>
       </section>
 
+      <!-- Demo video -->
+      <section id="demo" class="mx-auto max-w-4xl px-4 pt-14">
+        <p class="eyebrow text-center">Watch the demo</p>
+        <h2 class="mt-2 text-center text-3xl font-extrabold">See Pay Guard in under a minute</h2>
+        <div class="card mt-6 overflow-hidden shadow-xl">
+          <video class="block aspect-video w-full bg-slate-100" src="demo/pay-demo.webm" poster="demo/pay-demo.jpg"
+                 controls playsinline muted preload="none" aria-label="Pay Guard demo video"></video>
+        </div>
+        <p class="mt-2 text-center text-xs text-muted">No sound · captions are in the video</p>
+      </section>
+
       <!-- How -->
       <section class="mx-auto max-w-6xl px-4 pt-16">
         <p class="eyebrow">What it does</p>

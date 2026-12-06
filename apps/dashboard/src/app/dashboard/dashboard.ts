@@ -5,6 +5,7 @@ import { CodeBlock } from '../shared/code-block';
 import { Icon } from '../shared/icon';
 import { LicenseService } from '../shared/license';
 import { PayLogo } from '../shared/logo';
+import { MoreFromApps } from '../shared/more-from-apps';
 import { SITE } from '../shared/site';
 import { OUTCOME, PROVIDER_LABEL, ago, money, ms, stats, toCsv } from './format';
 import { DEFAULT_ENDPOINT, PayStore } from './pay-store';
@@ -15,11 +16,14 @@ const ALERT_OUTCOMES: Outcome[] = ['invalid_signature', 'handler_error', 'timeou
 
 @Component({
   selector: 'pg-dashboard',
-  imports: [RouterLink, Icon, PayLogo, CodeBlock],
+  imports: [RouterLink, Icon, PayLogo, CodeBlock, MoreFromApps],
   template: `
     <header class="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
       <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
-        <a routerLink="/" aria-label="Pay Guard home"><pg-logo [size]="28" /></a>
+        <div class="flex items-center gap-3">
+          <a routerLink="/" aria-label="Pay Guard home"><pg-logo [size]="28" /></a>
+          <a routerLink="/" class="btn btn-ghost btn-sm" aria-label="Back to the Pay Guard home page"><svg lucideIcon="chevron-right" [size]="15" class="rotate-180" /> Home</a>
+        </div>
         <div class="flex items-center gap-2">
           <span class="hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold sm:inline-flex" [class]="statusView().cls">
             <svg [lucideIcon]="statusView().icon" [size]="13" /> {{ statusView().text }}
@@ -181,6 +185,8 @@ const ALERT_OUTCOMES: Outcome[] = ['invalid_signature', 'handler_error', 'timeou
         </section>
       }
     </main>
+    <pg-more-apps current="pay" />
+    <div class="h-12"></div>
 
     <!-- Event inspector drawer -->
     @if (selected(); as e) {
