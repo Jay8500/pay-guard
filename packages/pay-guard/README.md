@@ -19,6 +19,25 @@ npm install @spreadapps/pay-guard
 
 Requires Node 18 or newer. Ships both ESM and CommonJS.
 
+## Set it up in 5 steps
+
+1. **Install:** `npm install @spreadapps/pay-guard`
+2. **Add the code** below to your server. Copy your gateway's webhook secret into `.env` and replace `markOrderPaid` with your own "mark the order as paid" code.
+3. **Tell your gateway** to send webhooks to `https://your-site.com/webhooks/<gateway>`. To test on your laptop, use a tunnel such as ngrok, or `stripe listen` for Stripe.
+4. **Open [the dashboard](https://pay.spreadapps.in/dashboard)**, untick *Demo mode* and click *Connect*. For a server on the internet, set `diagnostics.token` and paste the same token in the dashboard.
+5. **Read the badges.** Each one has a plain sentence explaining it. After fixing a bug, press *Replay webhook* to run your code again for that payment.
+
+Where to find each secret:
+
+| Gateway | Where |
+| --- | --- |
+| Razorpay | Dashboard → Account & Settings → Webhooks → Add new webhook (you choose the secret) |
+| Cashfree | Dashboard → Developers → API Keys → Secret Key |
+| PhonePe PG | Salt Key + Salt Index from your PhonePe Business dashboard or onboarding email |
+| Stripe | Dashboard → Developers → Webhooks → your endpoint → Signing secret (`whsec_…`) |
+
+Step-by-step guide with copy-paste code for each gateway: **[pay.spreadapps.in/docs](https://pay.spreadapps.in/docs#quickstart)**
+
 ## Express
 
 ```ts
