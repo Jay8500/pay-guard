@@ -9,7 +9,7 @@ export const SITE = {
   pkg: '@spreadapps/pay-guard',
   version: '0.1.0',
   /** true after `npm publish` — hides the "publishing soon" note. */
-  onNpm: false,
+  onNpm: true,
   github: 'https://github.com/Jay8500/pay-guard',
   npm: 'https://www.npmjs.com/package/@spreadapps/pay-guard',
   spreadApps: 'https://spreadapps.in',
