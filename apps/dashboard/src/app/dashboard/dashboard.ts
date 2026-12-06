@@ -242,7 +242,7 @@ const ALERT_OUTCOMES: Outcome[] = ['invalid_signature', 'handler_error', 'timeou
           @if (license.state().reason) { <p class="mt-2 text-sm text-bad">{{ license.state().reason }}</p> }
           <div class="mt-4 flex flex-wrap items-center gap-2">
             <button type="button" class="btn btn-primary" (click)="activate()"><svg lucideIcon="check" [size]="16" /> Activate</button>
-            <a routerLink="/" fragment="pricing" class="btn btn-ghost" (click)="licenseOpen.set(false)">Get a key</a>
+            <a routerLink="/" fragment="pricing" class="btn btn-ghost" (click)="licenseOpen.set(false)">See Pro plans</a>
           </div>
         }
       </div>

@@ -149,7 +149,7 @@ export const WHERE: Record<string, { secret: string; url: string; env: string }>
     env: 'RAZORPAY_WEBHOOK_SECRET',
   },
   pro: {
-    secret: 'Your SPREAD-PRO-… key arrives by email after you buy. Put it in an environment variable, never in code.',
+    secret: 'Pro is coming soon. When you have a SPREAD-PRO-… key, put it in an environment variable, never in code.',
     url: 'Also paste it in the dashboard → Activate Pro, so the Pro screens unlock.',
     env: 'PAY_GUARD_LICENSE',
   },

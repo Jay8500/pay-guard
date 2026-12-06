@@ -184,21 +184,25 @@ import { CODE, FAQ, FIELDS, FREE, HOW, OUTCOMES, PRO, WHERE } from './docs-conte
             <a routerLink="/docs" fragment="quickstart" class="btn btn-ghost mt-6">Start free</a>
           </article>
           <article class="card flex flex-col border-2 border-ink! p-6">
-            <h3 class="flex items-center gap-2 font-bold">Pro · monthly <span class="rounded-full bg-ink px-2 py-0.5 text-[10px] text-white">POPULAR</span></h3>
+            <h3 class="flex items-center gap-2 font-bold">Pro · monthly <span class="rounded-full bg-ink px-2 py-0.5 text-[10px] text-white">{{ site.proOnSale ? 'POPULAR' : 'SOON' }}</span></h3>
             <p class="mt-2 text-3xl font-extrabold">₹{{ site.price.monthlyInr }}<span class="text-base font-semibold text-muted">/mo</span></p>
             <p class="text-sm text-muted">or \${{ site.price.monthlyUsd }}/mo outside India</p>
             <ul class="mt-4 flex-1 space-y-2 text-sm">@for (f of pro; track f) { <li class="flex gap-2"><svg lucideIcon="check" [size]="16" class="mt-0.5 text-brand" />{{ f }}</li> }</ul>
-            <a [href]="site.buy.monthly" class="btn btn-dark mt-6">Get Pro</a>
+            @if (site.proOnSale) { <a [href]="site.buy.monthly" class="btn btn-dark mt-6">Get Pro</a> } @else { <span class="btn mt-6 cursor-default border border-line text-muted" aria-disabled="true">Coming soon</span> }
           </article>
           <article class="card flex flex-col p-6">
             <h3 class="font-bold">Pro · lifetime</h3>
             <p class="mt-2 text-3xl font-extrabold">₹{{ site.price.lifetimeInr.toLocaleString('en-IN') }}</p>
             <p class="text-sm text-muted">or \${{ site.price.lifetimeUsd }} once · all 0.x and 1.x updates</p>
             <ul class="mt-4 flex-1 space-y-2 text-sm">@for (f of pro; track f) { <li class="flex gap-2"><svg lucideIcon="check" [size]="16" class="mt-0.5 text-brand" />{{ f }}</li> }</ul>
-            <a [href]="site.buy.lifetime" class="btn btn-primary mt-6">Buy lifetime</a>
+            @if (site.proOnSale) { <a [href]="site.buy.lifetime" class="btn btn-primary mt-6">Buy lifetime</a> } @else { <span class="btn mt-6 cursor-default border border-line text-muted" aria-disabled="true">Coming soon</span> }
           </article>
         </div>
-        <p class="mt-4 text-sm text-muted">Your key arrives by email: <code class="rounded bg-slate-100 px-1">SPREAD-PRO-…</code>. Paste it in createPayGuard({{ '{' }} licenseKey {{ '}' }}) and in the dashboard's "Activate Pro". It is checked offline — no phone-home.</p>
+        @if (site.proOnSale) {
+          <p class="mt-4 text-sm text-muted">Your key arrives by email: <code class="rounded bg-slate-100 px-1">SPREAD-PRO-…</code>. Paste it in createPayGuard({{ '{' }} licenseKey {{ '}' }}) and in the dashboard's "Activate Pro". It is checked offline — no phone-home.</p>
+        } @else {
+          <p class="mt-4 text-sm text-muted"><b class="text-ink">Pro is coming soon.</b> Everything in Free works today — install it and use it on your live server.</p>
+        }
       </section>
 
       <!-- FAQ -->

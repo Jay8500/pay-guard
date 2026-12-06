@@ -1,9 +1,8 @@
 /**
  * One place for links, prices and the license public key.
- * Buy links open an email to request a key today; swap them for your Razorpay Payment Link /
- * Lemon Squeezy checkout URLs once those exist.
+ * Pro is not on sale yet (no payment gateway). When it is, set proOnSale: true and fill buy.* with
+ * the payment-link URLs. Never put a personal email address here.
  */
-const CONTACT = 'jay.lakkoju@gmail.com';
 
 export const SITE = {
   pkg: '@spreadapps/pay-guard',
@@ -20,9 +19,11 @@ export const SITE = {
     lifetimeInr: 7999,
     lifetimeUsd: 199,
   },
+  /** false = Buy buttons show "Coming soon". */
+  proOnSale: false,
   buy: {
-    monthly: `mailto:${CONTACT}?subject=${encodeURIComponent('Pay Guard Pro — monthly license')}&body=${encodeURIComponent('Hi, I would like a Pay Guard Pro monthly license.\nEmail for the license: ')}`,
-    lifetime: `mailto:${CONTACT}?subject=${encodeURIComponent('Pay Guard Pro — lifetime license')}&body=${encodeURIComponent('Hi, I would like a Pay Guard Pro lifetime license.\nEmail for the license: ')}`,
+    monthly: '',
+    lifetime: '',
   },
   /** Public half of the license key — same as packages/pay-guard/src/license-key.ts. */
   licensePublicKeyPem: `-----BEGIN PUBLIC KEY-----

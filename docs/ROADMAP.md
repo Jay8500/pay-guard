@@ -8,7 +8,7 @@
 - pay.spreadapps.in: docs, plus a dashboard with demo and live modes.
 
 ## Next
-- [ ] **Payments for Pro.** Today the buy links are mailto. Next step is a Razorpay Payment Link or Stripe Checkout, then issue the key by hand. Later: a webhook that issues and emails keys automatically (from @mail.spreadapps.in through Resend).
+- [ ] **Payments for Pro.** Today Pro shows "Coming soon" (`proOnSale: false` in site.ts). Next step is a Razorpay Payment Link or Stripe Checkout, then issue the key by hand. Later: a webhook that issues and emails keys automatically (from @mail.spreadapps.in through Resend).
 - [ ] **PhonePe PG v2** (OAuth plus the `Authorization` SHA256 username:password callback check) next to v1.
 - [ ] More gateways: PayU, Paytm, Juspay, Easebuzz.
 - [ ] Gateway **status-check helpers**, so `autoRetry.statusCheck` works out of the box (Razorpay fetch payment, Cashfree get order, Stripe retrieve PaymentIntent).
