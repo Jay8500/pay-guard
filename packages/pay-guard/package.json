@@ -1,0 +1,61 @@
+{
+  "name": "@spreadapps/pay-guard",
+  "version": "0.1.0",
+  "description": "Zero-dependency webhook guard for Razorpay, Cashfree, PhonePe PG and Stripe: signature checks, duplicate blocking, latency and plain-English diagnostics. Local-first. By Spread Apps.",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/post-build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/providers.test.mjs test/guard.test.mjs test/license.test.mjs test/cjs.test.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0"
+  },
+  "homepage": "https://pay.spreadapps.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jay8500/pay-guard.git",
+    "directory": "packages/pay-guard"
+  },
+  "bugs": "https://github.com/Jay8500/pay-guard/issues",
+  "keywords": [
+    "razorpay",
+    "cashfree",
+    "phonepe",
+    "stripe",
+    "webhook",
+    "payments",
+    "idempotency",
+    "signature",
+    "express",
+    "fastify"
+  ],
+  "author": "Spread Apps",
+  "license": "MIT"
+}

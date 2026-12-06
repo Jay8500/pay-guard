@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+coverage/
+*.tgz
+*.log
+.netlify/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Pro license PRIVATE key — never commit, back it up somewhere safe
+keys/
+*.private.pem
