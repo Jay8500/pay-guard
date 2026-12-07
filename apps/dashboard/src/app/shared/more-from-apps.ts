@@ -6,7 +6,7 @@ import { Component, computed, input } from '@angular/core';
  * Not listed on purpose: hospital/lab apps (hidden while employed) and Circles (paused — add it back when live).
  */
 export const PRODUCTS = [
-  { key: 'tools', name: 'Spread Apps Tools', line: '95+ free tools for India — photo resize, PDF, calculators', url: 'https://tools.spreadapps.in/', logo: 'brand/tools-logo.svg' },
+  { key: 'tools', name: 'Spread Apps Tools', line: '75+ free tools for India — photo resize, PDF, calculators', url: 'https://tools.spreadapps.in/', logo: 'brand/tools-logo.svg' },
   { key: 'engine', name: 'Spread Engine', line: 'A ready Angular app in one command', url: 'https://engine.spreadapps.in/', logo: 'brand/engine-logo.svg' },
   { key: 'pulse', name: 'Spread Pulse', line: 'Find out why your Node.js API is slow', url: 'https://pulse.spreadapps.in/', logo: 'brand/pulse-logo.svg' },
   { key: 'pay', name: 'Pay Guard', line: 'See why payment webhooks fail — in plain English', url: 'https://pay.spreadapps.in/', logo: 'brand/pay-logo.svg' },
